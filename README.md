@@ -59,3 +59,11 @@ The Supabase project URL and publishable key are configured in `index.html`. A p
 ## Image crop and companion appearance update
 
 Creator profile pictures and the custom companion now open a crop editor with zoom and horizontal/vertical positioning controls. PNG transparency is preserved. Companion Studio includes a border visibility toggle, border color picker, and transparent/panel background choice. Existing saved images remain unchanged until reselected and saved.
+
+
+## Visual relationship tools (updated build)
+
+- **Connections** now includes a draggable relationship web for all entry types (except reference-only image records). Add labeled links between entries; select a node to open its record.
+- **Family Tree** is a separate genealogy view for Character entries. Add Parent → Child and Partner / Spouse links. Add each parent separately for two-parent families.
+- Relationship links, family links, and web node positions are included in JSON backups. Merging a backup remaps duplicate entry IDs in imported family links.
+- The family tree is a visual organizer, not a full genealogy validation system. Avoid creating circular parent-child links.
