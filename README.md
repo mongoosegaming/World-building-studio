@@ -35,3 +35,27 @@ Any hosting provider that serves static files over HTTPS can host this app.
 
 ## Important limitations
 This is a first standalone build. It is a local-first app, not a cloud service. Installability, offline caching and browser file-download behavior depend on the hosting/browser environment. The current build has not been tested on your Android device. Test image upload and backup/restore before putting important lore into it.
+
+## Cloud collaboration (beta)
+
+This build adds a Collaboration page connected to the configured Supabase project.
+
+- Create an account or sign in with email/password.
+- Create a shared workspace. The database trigger adds its creator as owner.
+- Upload local records to the selected workspace (owner/editor only).
+- Load shared records onto the current device. This replaces the local entry list, so export a backup first.
+- Post workspace comments or suggestions. Discussion is stored separately from canon records.
+- Owners/editors can update suggestion status; RLS and database policies enforce access server-side.
+
+Important current limitations:
+- Email invitations and secure invitation acceptance are not implemented in this beta. Do not manually insert membership rows or expose a Supabase service-role/secret key in this static app.
+- Synchronization is manual (Upload / Load / Refresh), not automatic realtime synchronization.
+- The member roster currently shows user IDs and roles, not email addresses.
+- Record image data is stored inside JSON records and can make uploads large.
+- Existing local data remains local until you explicitly upload it. Export a backup before loading shared data onto a device.
+
+The Supabase project URL and publishable key are configured in `index.html`. A publishable key is intended for public clients; database security depends on the RLS policies installed by the setup SQL. Never put a secret/service-role key in this app.
+
+## Image crop and companion appearance update
+
+Creator profile pictures and the custom companion now open a crop editor with zoom and horizontal/vertical positioning controls. PNG transparency is preserved. Companion Studio includes a border visibility toggle, border color picker, and transparent/panel background choice. Existing saved images remain unchanged until reselected and saved.
