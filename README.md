@@ -67,3 +67,9 @@ Creator profile pictures and the custom companion now open a crop editor with zo
 - **Family Tree** is a separate genealogy view for Character entries. Add Parent → Child and Partner / Spouse links. Add each parent separately for two-parent families.
 - Relationship links, family links, and web node positions are included in JSON backups. Merging a backup remaps duplicate entry IDs in imported family links.
 - The family tree is a visual organizer, not a full genealogy validation system. Avoid creating circular parent-child links.
+
+## Visual connections and companion animation update (v8)
+- Companion Studio now has a prominent Chibi Animation Studio entry point.
+- Relationship Web supports preset or custom relationship labels, per-connection line colors, and editable existing links.
+- Family Tree supports touch/mouse dragging with saved node positions, reset layout, and per-family-link colors.
+- Service worker cache version updated to v8 so deployed clients replace older cached files.
